@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AUTOSTREAM AGENT - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#3c485f",
+                        "on-secondary": "#152032",
+                        "secondary": "#939eb5",
+                        "on-tertiary-container": "#4a4a65",
+                        "primary-fixed": "#e2e2e2",
+                        "surface": "#0a0e16",
+                        "on-error": "#490106",
+                        "inverse-on-surface": "#51555e",
+                        "on-error-container": "#ff9993",
+                        "on-primary-container": "#d0d0d0",
+                        "surface-container": "#121a27",
+                        "inverse-surface": "#f9f9ff",
+                        "secondary-fixed-dim": "#cad5ed",
+                        "primary-dim": "#b8b9b9",
+                        "on-primary": "#3f4041",
+                        "on-surface": "#dbe5ff",
+                        "on-tertiary-fixed-variant": "#54546f",
+                        "surface-container-low": "#0e131e",
+                        "surface-variant": "#1a263b",
+                        "primary-container": "#454747",
+                        "secondary-container": "#313c4f",
+                        "background": "#0a0e16",
+                        "tertiary": "#e8e6ff",
+                        "primary-fixed-dim": "#d4d4d4",
+                        "error-container": "#7f2927",
+                        "surface-dim": "#0a0e16",
+                        "on-secondary-container": "#b4c0d7",
+                        "on-tertiary-fixed": "#373851",
+                        "on-primary-fixed": "#3e4040",
+                        "tertiary-fixed-dim": "#cbc9e9",
+                        "secondary-dim": "#939eb5",
+                        "on-background": "#dbe5ff",
+                        "on-secondary-fixed": "#354053",
+                        "outline": "#6a768e",
+                        "tertiary-fixed": "#d9d7f8",
+                        "error": "#ee7d77",
+                        "tertiary-container": "#d9d7f8",
+                        "surface-tint": "#c6c6c7",
+                        "primary": "#c6c6c7",
+                        "secondary-fixed": "#d8e3fb",
+                        "surface-bright": "#1e2c45",
+                        "inverse-primary": "#5e5f60",
+                        "tertiary-dim": "#cbc9e9",
+                        "on-surface-variant": "#9fabc6",
+                        "on-tertiary": "#53536e",
+                        "on-secondary-fixed-variant": "#515c70",
+                        "surface-container-lowest": "#000000",
+                        "surface-container-highest": "#1a263b",
+                        "on-primary-fixed-variant": "#5a5c5c",
+                        "surface-container-high": "#162031",
+                        "error-dim": "#bb5551"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #05080f;
+            color: #dbe5ff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0e16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+        }
+    </style>
+</head>
+<body class="flex h-screen w-full">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 flex flex-col h-full z-40 bg-[#0a0e16] text-[#c6c6c7] font-['Inter'] text-[0.875rem] h-screen w-64 border-r border-[#1e293b] rounded-none transition-all duration-150 ease-in-out">
+<!-- Header -->
+<div class="p-4 flex items-center justify-between border-b border-[#1e293b]">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+<div class="flex flex-col">
+<span class="font-bold tracking-tighter text-[0.6875rem] uppercase">AGENT_01</span>
+<span class="text-[0.625rem] text-[#9fabc6]">OPERATIONAL</span>
+</div>
+</div>
+<button class="text-[#9fabc6] hover:text-[#c6c6c7] cursor-pointer">
+<span class="material-symbols-outlined text-[1.25rem]">menu_open</span>
+</button>
+</div>
+<!-- CTA -->
+<div class="p-4">
+<button class="w-full py-2 bg-[#c6c6c7] text-[#3f4041] font-semibold text-xs uppercase tracking-widest hover:bg-[#b8b9b9] transition-colors cursor-pointer">
+                New Session
+            </button>
+</div>
+<!-- Tabs -->
+<nav class="flex-1 px-2 space-y-1 mt-2">
+<div class="flex items-center gap-3 px-3 py-2 bg-[#313c4f] text-[#c6c6c7] border-r-2 border-[#c6c6c7] cursor-pointer">
+<span class="material-symbols-outlined text-[1.25rem]">chat</span>
+<span>Chat</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#9fabc6] hover:text-[#c6c6c7] hover:bg-[#0e131e] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[1.25rem]">database</span>
+<span>Knowledge Base</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#9fabc6] hover:text-[#c6c6c7] hover:bg-[#0e131e] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[1.25rem]">settings</span>
+<span>Settings</span>
+</div>
+</nav>
+<!-- Footer -->
+<div class="p-4 border-t border-[#1e293b]">
+<div class="flex items-center gap-3 px-3 py-2 text-[#9fabc6] hover:text-[#c6c6c7] hover:bg-[#0e131e] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[1.25rem]">menu_open</span>
+<span>Collapse</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex flex-col flex-1 ml-64 mr-80 transition-all duration-150">
+<!-- Top Navigation -->
+<header class="flex justify-between items-center h-12 px-4 w-full z-50 bg-[#0a0e16] text-[#c6c6c7] font-['Inter'] uppercase tracking-widest text-[0.6875rem] font-semibold docked full-width top-0 border-b border-[#1e293b]">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold tracking-tighter text-[#c6c6c7]">AUTOSTREAM AGENT</span>
+<span class="text-[#1e293b]">|</span>
+<span class="text-[#9fabc6]">SESSION_DATA_INGESTION_X4</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-[#9fabc6] hover:text-[#c6c6c7] cursor-pointer transition-colors duration-75">
+<span class="material-symbols-outlined text-[1.125rem]">account_circle</span>
+<span>Admin</span>
+</div>
+<div class="flex items-center gap-2 text-[#9fabc6] hover:text-[#c6c6c7] cursor-pointer transition-colors duration-75">
+<span class="material-symbols-outlined text-[1.125rem]">settings</span>
+</div>
+</div>
+</header>
+<!-- Conversation Stream -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8 bg-[#05080f]">
+<!-- User Prompt -->
+<div class="flex flex-col gap-2 max-w-3xl">
+<div class="flex items-center gap-2">
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-[#9fabc6]">USER_INPUT</span>
+<span class="h-[1px] flex-1 bg-[#1e293b]"></span>
+<span class="text-[0.625rem] text-[#3c485f]">14:22:01</span>
+</div>
+<div class="bg-[#121a27] p-4 border border-[#1e293b]">
+<p class="text-[0.875rem] leading-relaxed">
+                        Initiate data ingestion audit for the primary cluster. We need to cross-reference the <span class="text-primary">infrastructure_v4_manifest.yaml</span> with current cloud expenditure in <span class="text-primary">global_cost_matrix.xlsx</span>. Identify any orphan nodes that aren't properly tagged.
+                    </p>
+</div>
+</div>
+<!-- Agent Response -->
+<div class="flex flex-col gap-2 max-w-3xl self-end text-right">
+<div class="flex items-center gap-2 justify-end">
+<span class="text-[0.625rem] text-[#3c485f]">14:22:05</span>
+<span class="h-[1px] w-24 bg-[#1e293b]"></span>
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-primary">AGENT_SYSTEM</span>
+</div>
+<div class="bg-[#0e131e] p-4 border border-primary-container text-left">
+<div class="space-y-4">
+<p class="text-[0.875rem] text-[#dbe5ff]">Processing request. Accessing retrieved knowledge chunks...</p>
+<div class="grid grid-cols-2 gap-2 text-[0.6875rem]">
+<div class="p-2 bg-[#1a263b] border-l-2 border-primary">
+<p class="text-[#9fabc6] uppercase mb-1">Status</p>
+<p class="font-bold text-primary">PARSING_YAML</p>
+</div>
+<div class="p-2 bg-[#1a263b] border-l-2 border-primary">
+<p class="text-[#9fabc6] uppercase mb-1">Complexity</p>
+<p class="font-bold text-primary">O(N log N)</p>
+</div>
+</div>
+<p class="text-[0.875rem] leading-relaxed text-[#9fabc6]">
+                            Analysis complete. I have detected 14 instances in region <code class="bg-[#05080f] px-1 text-primary">us-east-1</code> missing metadata tags matching the manifest schema. Projected waste: <span class="text-error">$1,240.00/mo</span>.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Bento Data Grid Section -->
+<div class="grid grid-cols-12 gap-4 max-w-5xl">
+<div class="col-span-8 bg-[#121a27] border border-[#1e293b] p-4">
+<div class="flex justify-between items-center mb-4">
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-[#9fabc6]">Cluster Distribution</span>
+<span class="material-symbols-outlined text-[#9fabc6] text-sm">fullscreen</span>
+</div>
+<div class="h-48 flex items-end gap-2 overflow-hidden">
+<div class="bg-primary/20 w-full h-[60%] border-t border-primary/40"></div>
+<div class="bg-primary/40 w-full h-[85%] border-t border-primary/60"></div>
+<div class="bg-primary/20 w-full h-[40%] border-t border-primary/40"></div>
+<div class="bg-error/30 w-full h-[95%] border-t border-error/50"></div>
+<div class="bg-primary/20 w-full h-[30%] border-t border-primary/40"></div>
+<div class="bg-primary/40 w-full h-[70%] border-t border-primary/60"></div>
+<div class="bg-primary/20 w-full h-[55%] border-t border-primary/40"></div>
+<div class="bg-primary/40 w-full h-[80%] border-t border-primary/60"></div>
+</div>
+</div>
+<div class="col-span-4 bg-[#121a27] border border-[#1e293b] p-4 flex flex-col justify-between">
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-[#9fabc6]">Anomalies Detected</span>
+<div class="text-[2rem] font-extrabold tracking-tighter text-error">14</div>
+<div class="text-[0.625rem] text-[#9fabc6] uppercase">Critical priority across 3 subnets</div>
+</div>
+</div>
+</div>
+<!-- Chat Input Bar -->
+<footer class="p-4 bg-[#0a0e16] border-t border-[#1e293b]">
+<div class="relative max-w-4xl mx-auto">
+<input class="w-full bg-[#0e131e] border-b border-[#3c485f] focus:border-primary px-4 py-3 text-[0.875rem] outline-none transition-all placeholder-[#3c485f]" placeholder="QUERY AGENT..." type="text"/>
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex gap-4">
+<span class="material-symbols-outlined text-[#6a768e] cursor-pointer hover:text-primary transition-colors">attach_file</span>
+<span class="material-symbols-outlined text-[#6a768e] cursor-pointer hover:text-primary transition-colors">send</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- Right Column: Knowledge Retrieval Panel -->
+<aside class="fixed right-0 top-0 h-screen w-80 bg-[#0a0e16] border-l border-[#1e293b] flex flex-col z-40">
+<div class="p-4 flex items-center justify-between border-b border-[#1e293b]">
+<span class="font-bold tracking-widest text-[0.6875rem] uppercase text-[#c6c6c7]">Knowledge Retrieval</span>
+<button class="text-[#9fabc6] hover:text-[#c6c6c7] cursor-pointer">
+<span class="material-symbols-outlined text-[1.125rem]">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4 bg-[#05080f]">
+<!-- Search Sources -->
+<div class="relative mb-6">
+<input class="w-full bg-transparent border-b border-[#3c485f] text-[0.75rem] py-1 outline-none text-[#9fabc6] placeholder-[#3c485f]" placeholder="Filter sources..." type="text"/>
+<span class="material-symbols-outlined absolute right-0 bottom-1 text-[0.875rem] text-[#3c485f]">search</span>
+</div>
+<!-- Source Card 1 -->
+<div class="group bg-[#0e131e] border border-[#1e293b] p-3 hover:border-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[1rem] text-primary">description</span>
+<span class="text-[0.75rem] font-semibold truncate text-[#dbe5ff]">infrastructure_v4_manifest.yaml</span>
+</div>
+<div class="flex justify-between items-center text-[0.625rem] text-[#9fabc6]">
+<span>Type: YAML CONFIG</span>
+<span>4.2 KB</span>
+</div>
+<div class="mt-2 h-1 bg-[#1e293b] w-full">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+<p class="text-[0.625rem] text-[#3c485f] mt-1 uppercase">Relevance: 85%</p>
+</div>
+<!-- Source Card 2 -->
+<div class="group bg-[#0e131e] border border-[#1e293b] p-3 hover:border-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[1rem] text-primary">table_chart</span>
+<span class="text-[0.75rem] font-semibold truncate text-[#dbe5ff]">global_cost_matrix.xlsx</span>
+</div>
+<div class="flex justify-between items-center text-[0.625rem] text-[#9fabc6]">
+<span>Type: DATA_SET</span>
+<span>1.8 MB</span>
+</div>
+<div class="mt-2 h-1 bg-[#1e293b] w-full">
+<div class="h-full bg-primary w-[92%]"></div>
+</div>
+<p class="text-[0.625rem] text-[#3c485f] mt-1 uppercase">Relevance: 92%</p>
+</div>
+<!-- Source Card 3 (Empty State/Low Match) -->
+<div class="group bg-[#0e131e]/50 border border-[#1e293b]/50 p-3 opacity-60">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[1rem] text-[#3c485f]">description</span>
+<span class="text-[0.75rem] font-semibold truncate text-[#6a768e]">security_protocols_2023.pdf</span>
+</div>
+<div class="flex justify-between items-center text-[0.625rem] text-[#3c485f]">
+<span>Type: ARCHIVE</span>
+<span>12.4 MB</span>
+</div>
+<p class="text-[0.625rem] text-[#3c485f] mt-1 uppercase">Relevance: Low (12%)</p>
+</div>
+<!-- Metadata Stats -->
+<div class="pt-4 border-t border-[#1e293b] mt-auto">
+<div class="bg-[#000000] p-3">
+<p class="text-[0.625rem] text-[#9fabc6] uppercase tracking-widest mb-2">System Metrics</p>
+<div class="space-y-1">
+<div class="flex justify-between text-[0.6875rem]">
+<span class="text-[#3c485f]">Latency</span>
+<span class="text-primary">124ms</span>
+</div>
+<div class="flex justify-between text-[0.6875rem]">
+<span class="text-[#3c485f]">Tokens/sec</span>
+<span class="text-primary">84</span>
+</div>
+<div class="flex justify-between text-[0.6875rem]">
+<span class="text-[#3c485f]">Context Window</span>
+<span class="text-primary">94% free</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</body></html>
